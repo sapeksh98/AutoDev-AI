@@ -1,4 +1,4 @@
-# 🤖 CodeForge AI
+# 🤖 AutoDev AI
 
 > An Autonomous Multi-Agent Software Engineering Platform built with **LangGraph**, **FastAPI**, and **Groq / Llama 3.3**.
 
