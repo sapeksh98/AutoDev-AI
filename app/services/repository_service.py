@@ -1,44 +1,31 @@
 from pathlib import Path
 
-IGNORE_DIRS = {
-    ".git",
-    "__pycache__",
-    ".venv",
-    "venv",
-    "node_modules",
-    ".idea",
-    ".vscode"
-}
 
+def scan_repository(repo_path: str):
 
-class RepositoryService:
+    repo = Path(repo_path)
 
-    @staticmethod
-    def scan_repository(repo_path: str):
+    files = []
+    languages = {}
 
-        repo = Path(repo_path)
+    for file in repo.rglob("*"):
 
-        repository_map = {
-            "files": [],
-            "languages": {},
-            "total_files": 0
-        }
+        if file.is_dir():
+            continue
 
-        for file in repo.rglob("*"):
+        if ".git" in str(file):
+            continue
 
-            if any(part in IGNORE_DIRS for part in file.parts):
-                continue
+        ext = file.suffix.lower()
 
-            if file.is_file():
+        languages[ext] = languages.get(ext, 0) + 1
 
-                repository_map["files"].append(str(file.relative_to(repo)))
+        files.append(
+            str(file.relative_to(repo))
+        )
 
-                suffix = file.suffix.lower()
-
-                repository_map["languages"][suffix] = (
-                    repository_map["languages"].get(suffix, 0) + 1
-                )
-
-        repository_map["total_files"] = len(repository_map["files"])
-
-        return repository_map
+    return {
+        "files": files,
+        "languages": languages,
+        "total_files": len(files)
+    }
