@@ -2,7 +2,7 @@
 
 > An Autonomous Multi-Agent Software Engineering Platform built with **LangGraph**, **FastAPI**, and **Groq / Llama 3.3**.
 
-CodeForge AI automates the end-to-end software development lifecycle: from requirement analysis and impact assessment to code generation, iterative validation, automated linting & testing, git commit, and GitHub Pull Request creation.
+AutoDev AI automates the end-to-end software development lifecycle: from requirement analysis and impact assessment to code generation, iterative validation, automated linting & testing, git commit, and GitHub Pull Request creation.
 
 ---
 
@@ -165,9 +165,6 @@ pytest tests/
 
 ---
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request or open an Issue.
 
 ---
 
